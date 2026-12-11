@@ -192,7 +192,7 @@ def make_fig2():
     ax1.scatter([3], [3.0536215759], s=65, color="#E9C46A", edgecolor="black", zorder=6, label=r"$d=3$: $\mathrm{Sym}^2(\mathbb{C}^3)^*$ ($K=3.054$)")
 
     ax1.axvline(5.5, color="gray", ls="--", lw=0.9, alpha=0.6)
-    ax1.annotate(r"1st-order transition" + "\n" + r"$d_c = 6$ ($6.206 > 5.834$)",
+    ax1.annotate(r"Ansatz crossover" + "\n" + r"$d_c = 6$ ($6.206 > 5.834$)",
                  xy=(6, 6.2062), xytext=(6.4, 8.15), fontsize=8.5, fontweight="bold",
                  arrowprops=dict(arrowstyle="->", lw=0.9, color="#1D3557"))
 
@@ -200,7 +200,7 @@ def make_fig2():
     ax1.set_ylim(1.9, 9.55)
     ax1.set_xlabel(r"Local dimension $d$ of Riemann curvature space $V_{(2,2)}(\mathbb{C}^d)$")
     ax1.set_ylabel(r"Quartic PPT-ball invariant $K(V_{(2,2)}(\mathbb{C}^d))$")
-    ax1.set_title(r"(a) First-Order Transition at $d_c=6$ and Five-Phase Ladder")
+    ax1.set_title(r"(a) Five-Phase Ladder and Ansatz Crossover at $d_c=6$")
     ax1.grid(True, ls=":", alpha=0.45)
     ax1.legend(loc="lower right", ncol=2, fontsize=6.6, labelspacing=0.25, columnspacing=0.7, handlelength=1.6, frameon=True, framealpha=0.94)
 

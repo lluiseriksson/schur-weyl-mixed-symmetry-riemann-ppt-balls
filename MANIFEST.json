@@ -252,5 +252,5 @@
     }
   },
   "verifier": "verify_schur_weyl_mixed_ppt.py",
-  "verifier_sha256": "5debacdef71e98487b862209a49d32bc2e165e931555991f3d90cc783c62d66e"
+  "verifier_sha256": "0f739904234bcbdf1469176fefe3ab6eb450f03baaed7e5f3e63190321a23b5c"
 }

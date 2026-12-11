@@ -944,6 +944,9 @@ def check_C14_symplectic_condensate():
         assert ip_11 == Q((m_p - 1) * (2 * m_p * m_p - 7 * m_p + 8), 9 * m_p)
         assert ip_12 == Q(2 * (m_p - 1) ** 2, 9 * m_p * m_p)
         assert ip_22 == Q((m_p - 1) ** 2, 9 * m_p * m_p)
+    # Verify exact general-m L^T L block-eigenvalue trace identity for m = 2..30:
+    for mv in range(2, 31):
+        assert 4 * (mv - 1) ** 2 + (mv - 1) * (mv - 2) ** 2 + 2 * mv * (mv - 1) * (mv - 2) ** 2 == mv * (mv - 1) * (2 * mv * mv - 7 * mv + 8)
 
     # Verify asymptotic limit t_Sp(infty, B) = (B^2 + 2B + 2)/3 >= 1/3 (min at B=-1), s_Sp(infty) = 4/9 -> K_Sp(infty) = 4
     for B_val in [Q(-2), Q(-1), Q(-1, 2), Q(0), Q(1)]:
@@ -1019,8 +1022,18 @@ def check_C16_table1_benchmarks():
         D = d * d * (d * d - 1) // 12
         if d == 3:
             k_ex = "cubic_Sym2_C3"
-            # Verify d=3 Sym^2(C^3)* 6dp: D=6, K3 = 3.0536215759 -> DR3 = 0.588545
-            d3_den = Q(30536215759, 10000000000) - Q(1, 6)
+            # Certify d=3 Sym^2(C^3)* exact cubic 3 b^3 + 3 b^2 + 3 b + 1 = 0 directly via IVT bracket:
+            def c3(b):
+                return Q(3) * (b ** 3) + Q(3) * (b ** 2) + Q(3) * b + Q(1)
+            def K3_rat(b):
+                num = Q(3) * (b ** 4) + Q(2) * (b ** 2) + Q(1)
+                den = (Q(3) * (b ** 2) + Q(2) * b + Q(1)) ** 2
+                return num * Q(den.denominator, den.numerator)
+            b3_lo = Q(-442494, 1000000)
+            b3_hi = Q(-442493, 1000000)
+            assert c3(b3_lo) < Q(0) < c3(b3_hi)
+            k3_val = K3_rat(b3_lo)
+            d3_den = k3_val - Q(1, 6)
             d3_sq = Q(d3_den.denominator, d3_den.numerator)
             r3 = Q(588545, 1000000)
             assert (r3 - eps) * (r3 - eps) < d3_sq < (r3 + eps) * (r3 + eps)
