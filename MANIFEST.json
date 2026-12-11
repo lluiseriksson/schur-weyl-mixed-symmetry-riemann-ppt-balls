@@ -1,0 +1,250 @@
+{
+  "all_passed": true,
+  "checks_passed": 16,
+  "checks_total": 16,
+  "cycle": 36,
+  "results": {
+    "C01_ast_purity": {
+      "details": {
+        "ast_div": 0,
+        "ast_violations": 0,
+        "complex": 0,
+        "floats": 0
+      },
+      "status": "PASS"
+    },
+    "C02_S3_bloch_ball": {
+      "details": {
+        "all_cut_intersection": "empty",
+        "full_matrix_dims": [
+          2,
+          3
+        ],
+        "symbolic_dims_checked": 14
+      },
+      "status": "PASS"
+    },
+    "C03_quartic_reduction_A2": {
+      "details": {
+        "A2_identities_verified": 2,
+        "D_V21_C3": 8,
+        "Mu_traceless_identity": true
+      },
+      "status": "PASS"
+    },
+    "C04_hook_spectrum_hodge": {
+      "details": {
+        "hook_cases_verified": [
+          [
+            3,
+            3,
+            8,
+            6,
+            3
+          ],
+          [
+            4,
+            3,
+            20,
+            20,
+            4
+          ],
+          [
+            4,
+            4,
+            15,
+            10,
+            6
+          ],
+          [
+            5,
+            4,
+            45,
+            40,
+            10
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    "C05_hook_exact_slater": {
+      "details": {
+        "hodge_matrix_checks": 9,
+        "slater_k_range": "3..25"
+      },
+      "status": "PASS"
+    },
+    "C06_bianchi_projector": {
+      "details": {
+        "bianchi_verified": [
+          [
+            3,
+            6,
+            [
+              "1/2",
+              "2"
+            ]
+          ],
+          [
+            4,
+            20,
+            [
+              "1/3",
+              "4/6",
+              "20/6"
+            ]
+          ],
+          [
+            5,
+            50,
+            [
+              "1/3",
+              "5/6",
+              "30/6"
+            ]
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    "C07_hodge_isomorphisms": {
+      "details": {
+        "J4_orthogonal_singlet_verified": true,
+        "hodge_dimension_pairs_verified": 119
+      },
+      "status": "PASS"
+    },
+    "C08_symmetric_reduction": {
+      "details": {
+        "symmetric_reduction_dims": [
+          4,
+          5
+        ],
+        "t_and_s_formulas_exact": true
+      },
+      "status": "PASS"
+    },
+    "C09_d4_riemann_SO5_cubic": {
+      "details": {
+        "K4_at_minus_1_5": "29/5",
+        "K4_star_bracket": [
+          "5807605/1000000",
+          "5807606/1000000"
+        ],
+        "b_star_bracket": [
+          "-3054001/15625000",
+          "-195456063/1000000000"
+        ],
+        "cubic_disc_deriv": -29808
+      },
+      "status": "PASS"
+    },
+    "C10_SO5_asymptotic_limit": {
+      "details": {
+        "Hessian_det": "1/18",
+        "K_SO5_inf_max": "25/4",
+        "exact_gap_identity": "60*b^2*(2*b^2+1)/(4*(5*b^2+1)^2)"
+      },
+      "status": "PASS"
+    },
+    "C11_exact_min_eigenvector": {
+      "details": {
+        "combinatorial_dims_verified": "4..40",
+        "full_matrix_eigenvector_dims": [
+          4,
+          5
+        ]
+      },
+      "status": "PASS"
+    },
+    "C12_asymptotic_saturation": {
+      "details": {
+        "K_ex_4": "41/8",
+        "K_ex_5": "287/54",
+        "K_ex_6": "1873/320",
+        "K_ex_7": "1573/250",
+        "checked_d_range": "4..100"
+      },
+      "status": "PASS"
+    },
+    "C13_phase_transition_dc6": {
+      "details": {
+        "d4_SO5_beats_U2": true,
+        "d5_SO5_witness_gt_5.8186": true,
+        "d6_U2_exact_1873_320_beats_SO5": true,
+        "d6_U2_witness_gt_6.206": true,
+        "d7_exact_1573_250_beats_SO5_infty_25_4": true
+      },
+      "status": "PASS"
+    },
+    "C14_symplectic_condensate": {
+      "details": {
+        "K_Sp_infty": 4,
+        "Sp_m_exact_matrices_verified": [
+          2,
+          3,
+          4
+        ]
+      },
+      "status": "PASS"
+    },
+    "C15_rank2_11_2_ladder": {
+      "details": {
+        "five_phase_ladder": [
+          "1",
+          "4",
+          "11/2",
+          "25/4",
+          "9"
+        ],
+        "rank2_verified_dims": [
+          4,
+          5
+        ]
+      },
+      "status": "PASS"
+    },
+    "C16_table1_benchmarks": {
+      "details": {
+        "sample": [
+          {
+            "D": 8,
+            "K": "2",
+            "d": 3,
+            "family": "hook_d=k",
+            "inv_R_PPT_sq": "120",
+            "k": 3
+          },
+          {
+            "D": 15,
+            "K": "5/3",
+            "d": 4,
+            "family": "hook_d=k",
+            "inv_R_PPT_sq": "360",
+            "k": 4
+          },
+          {
+            "D": 24,
+            "K": "3/2",
+            "d": 5,
+            "family": "hook_d=k",
+            "inv_R_PPT_sq": "840",
+            "k": 5
+          },
+          {
+            "D": 35,
+            "K": "7/5",
+            "d": 6,
+            "family": "hook_d=k",
+            "inv_R_PPT_sq": "1680",
+            "k": 6
+          }
+        ],
+        "table1_rows_verified": 14
+      },
+      "status": "PASS"
+    }
+  },
+  "verifier": "verify_schur_weyl_mixed_ppt.py",
+  "verifier_sha256": "2cda6cd76ea421c917d68b0c98297261defa5114d12b1400887bb2385e158615"
+}
