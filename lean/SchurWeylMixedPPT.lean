@@ -6,7 +6,7 @@
     Hook-Irrep Law K(V_{(2,1^{k-2})}) = (k+1)/(k-1), and Riemann Curvature Space V_{(2,2)}(C^d)
     First-Order Phase Transition (d_c = 6) & Five-Phase Ladder 1 < 4 < 11/2 < 25/4 < 9.
 
-  36 constructive theorems (t01..t36), 0 imports, 0 sorryAx, 0 Classical.choice, -DwarningAsError=true.
+  38 constructive theorems (t01..t38), 0 imports, 0 sorryAx, 0 Classical.choice, -DwarningAsError=true.
 -/
 
 namespace SchurWeylMixedPPT
@@ -512,6 +512,26 @@ theorem t36_riemann_dimensions :
     5 * 5 * (5 * 5 - 1) / 12 = 50 ∧
     6 * 6 * (6 * 6 - 1) / 12 = 105 := by decide
 
+/-- t37: Exact j = 2 singlet eigenvalue identity for P_{Lambda^4}^{T_A} and Q_2^{T_A}:
+    (1/6)(1 - 2(d-1) + d(d-1)/2) = (d-2)(d-3)/12 and
+    (1 + d(d-1)/2)/2 - (d-2)(d-3)/12 = d(d+1)/6 (cleared by 12). -/
+theorem t37_Q2_singlet_eigenvalue (d : Int) :
+    2 * (1 - 2 * (d - 1)) + d * (d - 1) = (d - 2) * (d - 3) ∧
+    3 * (2 + d * (d - 1)) - (d - 2) * (d - 3) = 2 * (d * (d + 1)) := by
+  have h1 : d * (d - 1) = d * d - d := by rw [Int.mul_sub, Int.mul_one]
+  have h2 : (d - 2) * (d - 3) = d * d - 5 * d + 6 := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]; omega
+  have h3 : d * (d + 1) = d * d + d := by rw [Int.mul_add, Int.mul_one]
+  rw [h1, h2, h3]
+  constructor <;> omega
+
+/-- t38: Unconditional all-d >= 7 dominance K_exact(d) >= K_exact(7) = 1573/250 > 25/4:
+    K_exact(8) = 50147/7560 > 1573/250 and for d >= 9, 9 - 18/(d-2) >= 45/7 > 1573/250 > 25/4. -/
+theorem t38_K_exact_all_d_ge_7 :
+    50147 * 250 > 1573 * 7560 ∧
+    45 * 250 > 1573 * 7 ∧
+    1573 * 4 > 25 * 250 := by decide
+
 end SchurWeylMixedPPT
 
 #print axioms SchurWeylMixedPPT.t01_bloch_det_nonneg
@@ -550,3 +570,5 @@ end SchurWeylMixedPPT
 #print axioms SchurWeylMixedPPT.t34_rank2_witness_11_2
 #print axioms SchurWeylMixedPPT.t35_five_phase_ladder
 #print axioms SchurWeylMixedPPT.t36_riemann_dimensions
+#print axioms SchurWeylMixedPPT.t37_Q2_singlet_eigenvalue
+#print axioms SchurWeylMixedPPT.t38_K_exact_all_d_ge_7

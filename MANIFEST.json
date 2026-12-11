@@ -169,11 +169,12 @@
     },
     "C13_phase_transition_dc6": {
       "details": {
-        "d4_SO5_beats_U2": true,
+        "all_d_ge_7_exact_dominance_over_25_4_proved": true,
         "d5_SO5_witness_gt_5.8186": true,
-        "d6_U2_exact_1873_320_beats_SO5": true,
+        "d6_U2_exact_1873_320_beats_SO5_sd_witness": true,
         "d6_U2_witness_gt_6.206": true,
-        "d7_exact_1573_250_beats_SO5_infty_25_4": true
+        "d6_b1_degeneracy_SO5_eq_U2xU4_verified": true,
+        "so5_d5_d6_crosschecked_against_exact_bianchi": true
       },
       "status": "PASS"
     },
@@ -209,6 +210,7 @@
         "sample": [
           {
             "D": 8,
+            "DR_sq": "8/15",
             "K": "2",
             "d": 3,
             "family": "hook_d=k",
@@ -217,6 +219,7 @@
           },
           {
             "D": 15,
+            "DR_sq": "5/8",
             "K": "5/3",
             "d": 4,
             "family": "hook_d=k",
@@ -225,6 +228,7 @@
           },
           {
             "D": 24,
+            "DR_sq": "24/35",
             "K": "3/2",
             "d": 5,
             "family": "hook_d=k",
@@ -233,6 +237,7 @@
           },
           {
             "D": 35,
+            "DR_sq": "35/48",
             "K": "7/5",
             "d": 6,
             "family": "hook_d=k",
@@ -240,11 +245,12 @@
             "k": 6
           }
         ],
+        "table1_6dp_all_certified_exact_Q": true,
         "table1_rows_verified": 14
       },
       "status": "PASS"
     }
   },
   "verifier": "verify_schur_weyl_mixed_ppt.py",
-  "verifier_sha256": "2cda6cd76ea421c917d68b0c98297261defa5114d12b1400887bb2385e158615"
+  "verifier_sha256": "5debacdef71e98487b862209a49d32bc2e165e931555991f3d90cc783c62d66e"
 }

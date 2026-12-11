@@ -78,7 +78,7 @@ K_{\mathrm{prod}} = 1 \;<\; K_{\Sp(\infty)} = 4 \;<\; K_{\mathrm{rank\text{-}2}}
 \;<\; K_{\SO(5)}(\infty) = \frac{25}{4} \;<\; K_{\Ugrp(2)\times\Ugrp(d-2)}(\infty) = 9,
 \]
 saturating the spectral ceiling $\lambda_{\min}(Q_2^{T_A})^{-2} = 9$.
-In $d=4$ (20-component 4D Riemann space, $V_{(2,2)}(\C^4) \cong \Sym_0^2(\C^6)$), the optimal 4D self-dual $\SO(5)$ condensate is governed by the irreducible cubic $101 b^3 + 27 b^2 + 27 b + 5 = 0$ ($K_4^* = 5.807605\ldots$) and still dominates $d=5$ ($K_5 = 5.818627 > 5.699732$). At $d_c = 6$, the decomposable $\Ugrp(2)\times\Ugrp(d-2)$ condensate overtakes $\SO(5)$ ($6.206204 > \frac{1873}{320} > 5.833969$); moreover, an explicit rational $\lambda_{\min} = \frac{1}{3}$ eigenvector $U_{\mathrm{exact}}(d)$ yields the closed-form lower bound $9 - \frac{18}{d-2} < K_{\mathrm{exact}}(d) < 9$ for all $d \ge 4$, proving unconditionally that $\lim_{d\to\infty} K(V_{(2,2)}(\C^d)) = 9$ and $\lim_{d\to\infty} D \cdot R_{\PPT}(\mathcal{D}(V_{(2,2)}(\C^d))) = \frac{1}{3}$. Every algebraic identity, matrix construction, and rational bound is independently certified across five verification layers, including a 16-check AST-pure exact-$\Q$ verifier and 36 standalone zero-import constructive Lean~4.36.0 theorems.
+In $d=4$ (20-component 4D Riemann space, $V_{(2,2)}(\C^4) \cong \Sym_0^2(\C^6)$), the optimal 4D self-dual $\SO(5)$ condensate is governed by the irreducible cubic $101 b^3 + 27 b^2 + 27 b + 5 = 0$ ($K_4^* = 5.807605\ldots$) and the local self-dual $\SO(5)$ branch still dominates $\Ugrp(2)\times\Ugrp(3)$ at $d=5$ ($5.818627 > 5.699732$). At $d_c = 6$, the decomposable $\Ugrp(2)\times\Ugrp(4)$ branch overtakes the local self-dual $\SO(5)$ branch ($6.206204 > \frac{1873}{320} > 5.833969$); moreover, an explicit rational $\lambda_{\min} = \frac{1}{3}$ eigenvector $U_{\mathrm{exact}}(d)$ yields the closed-form lower bound $9 - \frac{18}{d-2} < K_{\mathrm{exact}}(d) < 9$ for all $d \ge 4$ (exceeding $\frac{25}{4}$ unconditionally for all $d \ge 7$), proving that $\lim_{d\to\infty} K(V_{(2,2)}(\C^d)) = 9$ and $\lim_{d\to\infty} D \cdot R_{\PPT}(\mathcal{D}(V_{(2,2)}(\C^d))) = \frac{1}{3}$. Core identities, matrix checks, and rational bounds are independently verified across five layers, including a 16-check AST-pure exact-$\Q$ verifier and 38 standalone zero-import constructive Lean~4.36.0 theorems certifying the underlying scalar and polynomial algebraic identities.
 \end{abstract}
 
 \section{Introduction}
@@ -159,7 +159,7 @@ Pure points $\|\vec{r}\| = 1$ are rank-$D_{(2,1)}$ projectors onto irreducible c
 \label{thm:S3-bloch}
 Let $d \ge 2$ and $\vec{r} = (x,y,z) \in \mathbb{B}^3$. Under partial transposition $T_0$ on tensor factor~$1$ (bipartition $1|23$), the operator $P(\vec{r})^{T_0}$ decomposes into:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item scalar blocks $\frac{1+z}{3}$ on the $(d(d+2)(d-1)/2)$-dimensional traceless complement inside $\C^d \otimes \Sym^2(\C^d)$ and $\frac{1-z}{3}$ on the $(d(d+1)(d-2)/2)$-dimensional traceless complement inside $\C^d \otimes \Lambda^2(\C^d)$;
+  \item scalar blocks $\frac{1+z}{3}$ on the $(d(d+2)(d-1)/2)$-dimensional traceless complement inside $\C^d \otimes \Sym^2(\C^d)$ and $\frac{1-z}{3}$ on the $(d(d+1)(d-2)/2)$-dimensional traceless complement inside $\C^d \otimes \Lambda^2(\C^d)$ (the latter block is vacuous of dimension~$0$ when $d=2$);
   \item $d$ identical copies of the $2 \times 2$ Hermitian matrix
   \begin{equation}
   \label{eq:M-cut0}
@@ -191,9 +191,9 @@ Consequently:
 Under partial transposition on factor~$1$, the ambient space $(\C^d)^* \otimes (\Sym^2(\C^d) \oplus \Lambda^2(\C^d))$ carries the $\SU(d)$-action of $(\C^d)^* \otimes \Sym^2(\C^d) \cong \C^d \oplus V_{(2,0,\ldots,0,-1)}$ and $(\C^d)^* \otimes \Lambda^2(\C^d) \cong \C^d \oplus V_{(1,1,0,\ldots,0,-1)}$. The two copies of the fundamental $\SU(d)$-module $\C^d$ are spanned by the orthonormal vectors
 \[
 |e_a^{(s)}\rangle = \frac{1}{\sqrt{2(d+1)}}\sum_{j=1}^d |j\rangle \otimes (|a,j\rangle + |j,a\rangle), \qquad
-|e_a^{(a)}\rangle = \frac{1}{\sqrt{2(d-1)}}\sum_{j=1}^d |j\rangle \otimes (|a,j\rangle - |j,a\rangle)
+|e_a^{(a)}\rangle = \frac{1}{\sqrt{2(d-1)}}\sum_{j=1}^d |j\rangle \otimes (|j,a\rangle - |a,j\rangle)
 \]
-for $a = 1,\ldots,d$. Direct contraction of the permutation identities $P_{12}^{T_0} = |\Omega_{12}\rangle\langle\Omega_{12}| \otimes I_3$, $P_{13}^{T_0} = |\Omega_{13}\rangle\langle\Omega_{13}| \otimes I_2$, and $P_{23}^{T_0} = P_{23}$ yields:
+for $a = 1,\ldots,d$. Fixing the left-action 3-cycle convention $P_{123} := P_{12} P_{23}$ ($P_{123}|i,j,k\rangle = |k,i,j\rangle$, $P_{132} = P_{23}P_{12}$), direct contraction of the permutation identities $P_{12}^{T_0} = |\Omega_{12}\rangle\langle\Omega_{12}| \otimes I_3$, $P_{13}^{T_0} = |\Omega_{13}\rangle\langle\Omega_{13}| \otimes I_2$, and $P_{23}^{T_0} = P_{23}$ yields:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
   \item $P_s^{T_0} = \frac{2}{3}P_{\Sym^2} - \frac{d+1}{3} \sum_a |e_a^{(s)}\rangle\langle e_a^{(s)}|$, giving eigenvalues $\frac{2}{3}$ on the complement and $-\frac{d-1}{3}$ on $\mathrm{span}\{|e_a^{(s)}\rangle\}$;
   \item $P_a^{T_0} = \frac{2}{3}P_{\Lambda^2} + \frac{d-1}{3} \sum_a |e_a^{(a)}\rangle\langle e_a^{(a)}|$, giving eigenvalues $\frac{2}{3}$ on the complement and $+\frac{d+1}{3}$ on $\mathrm{span}\{|e_a^{(a)}\rangle\}$;
@@ -201,11 +201,11 @@ for $a = 1,\ldots,d$. Direct contraction of the permutation identities $P_{12}^{
   \[
   \langle e_a^{(s)} | E_{sa}^{T_0} | e_a^{(a)} \rangle
   = \frac{1}{2\sqrt{3}}\langle e_a^{(s)} | \bigl((P_{12}-P_{13}) - (P_{123}-P_{132})\bigr)^{T_0} | e_a^{(a)} \rangle
-  = \frac{\sqrt{3(d^2-1)}}{6},
+  = \frac{\sqrt{3(d^2-1)}}{3},
   \]
   while $\langle e_a^{(s)} | E_{sa}^{T_0} | e_a^{(s)} \rangle = \langle e_a^{(a)} | E_{sa}^{T_0} | e_a^{(a)} \rangle = 0$ because $E_{sa}$ maps $\Lambda^2$ into $\Sym^2$ and $P_{23}$ commutes with $T_0$.
 \end{itemize}
-Substituting into \eqref{eq:P-bloch} yields \eqref{eq:M-cut0} and \eqref{eq:tr-det-cut0} directly (verified by exact rational minimal polynomials in full $d^3 \times d^3$ matrices in Layer~1 Check~\texttt{C02}).
+Multiplying by the $\frac{1}{2}$ prefactor in \eqref{eq:P-bloch} yields \eqref{eq:M-cut0} and \eqref{eq:tr-det-cut0} directly (verified by exact rational minimal polynomials in full $d^3 \times d^3$ matrices in Layer~1 Check~\texttt{C02}).
 
 For (i), since $x^2+y^2+z^2 \le 1$, we have $1 - z^2 + 3(x^2+y^2) = (1 - x^2 - y^2 - z^2) + 4(x^2+y^2) \ge 0$, with equality if and only if $x = y = 0$ and $z = \pm 1$. Positive semidefiniteness of $M_{\mathrm{cut\,0}}$ requires $\det M_{\mathrm{cut\,0}} \ge 0$ and diagonal entries $\ge 0$; since $-(d-1)(1+z) \ge 0$ excludes $z = +1$ for $d \ge 2$, the unique solution is $\vec{r} = (0,0,-1)$ (formalized constructively in Lean~4 as \texttt{t01}--\texttt{t02}). Conjugation by $P_{12}$ and $P_{13}$ rotates the Bloch vector in the $(x,z)$-plane by $\pm 2\pi/3$, mapping $(0,0,-1)$ to $(\pm\frac{\sqrt{3}}{2}, 0, \frac{1}{2})$, which are pairwise distinct, proving (ii) (\texttt{t03}). For (iii), at $\vec{r} = (0,\pm 1,0)$ the state is invariant under the 3-cycle $P_{123}$, so all three cuts are unitarily equivalent; \eqref{eq:tr-det-cut0} gives $\Tr M = \frac{1}{3}$ and $\det M = -\frac{d^2-1}{9}$, yielding $\lambda_\pm^{\mathrm{chiral}}(d) = \frac{1 \pm \sqrt{4d^2-3}}{6}$ (\texttt{t04}).
 \end{proof}
@@ -260,12 +260,12 @@ For (ii), $\rho_* + X$ is PPT if and only if $\langle u | (\rho_* + X)^{T_A} | u
 = -R\,\bigl\|M_u - \tfrac{\Tr(M_u)}{D} Q\bigr\|_F
 = -R\sqrt{\Tr(M_u^2) - \frac{\Tr(M_u)^2}{D}}.
 \]
-Thus $\rho_* + X$ is PPT for all $\|X\|_F \le R$ if and only if
+Thus $(\rho_* + X)^{T_A} \succeq 0$ for all $X \in \Herm_0(V)$ with $\|X\|_F \le R$ if and only if
 \[
 R \le \inf_{u \neq 0} \frac{\Tr(M_u)/D}{\sqrt{\Tr(M_u^2) - \Tr(M_u)^2/D}}
-  = \frac{1}{D\sqrt{\sup_{u \neq 0}\frac{\Tr(M_u^2)}{\Tr(M_u)^2} - \frac{1}{D}}},
+  = \frac{1}{D\sqrt{\sup_{u \neq 0}\frac{\Tr(M_u^2)}{\Tr(M_u)^2} - \frac{1}{D}}}.
 \]
-establishing \eqref{eq:R-from-K}. Moreover, by Hilbert--Schmidt duality,
+Furthermore, positive semidefiniteness $\rho_* + X \succeq 0$ holds automatically within this radius: since $Q^{T_A} > 0$, any nonzero product vector $|u\rangle = |a\rangle \otimes |b\rangle$ satisfies $\langle u | Q^{T_A} | u \rangle > 0$ with $M_u = Q(|a^*\rangle\langle a^*|\otimes |b\rangle\langle b|)Q$ rank~$1$ positive, so $\Tr(M_u^2) = \Tr(M_u)^2$, giving $K(V) \ge 1$ and $R_{\PPT}(\mathcal{D}(V)) \le (D(D-1))^{-1/2} = R_{\mathrm{PSD}}(\mathcal{D}(V))$, establishing \eqref{eq:R-from-K}. Moreover, by Hilbert--Schmidt duality,
 \begin{align*}
 \sqrt{K(V)}
 &= \sup_{u \neq 0} \sup_{\substack{X \in \Herm(V) \\ \|X\|_F = 1}} \frac{|\Tr(X M_u)|}{\langle u | Q^{T_A} | u \rangle}
@@ -277,7 +277,7 @@ For (iii), $\|Q A_u Q\|_F^2 \le \|A_u\|_F^2 = \Tr(A_u^2) = \|u\|_2^4$ while $\la
 
 \begin{corollary}[Column-Complement Hodge Duality]
 \label{cor:hodge}
-For any $d \ge 3$ and any two-column partition $(2^r, 1^{k-2r})$ with $k - r \le d$ and $r \ge 1$, the Hodge star isometries $\Lambda^r(\C^d) \cong \Lambda^{d-r}(\C^d)^*$ and $\Lambda^{k-r}(\C^d) \cong \Lambda^{d-k+r}(\C^d)^*$ induce a local-unitary equivalence (up to overall conjugation) between $V_{(2^r, 1^{k-2r})}(\C^d) \subset \Lambda^r \otimes \Lambda^{k-r}$ and $V_{(2^{d-k+r}, 1^{k-2r})}(\C^d) \subset \Lambda^{d-k+r} \otimes \Lambda^{d-r}$, hence
+For any $d \ge 3$ and any two-column partition $(2^r, 1^{k-2r})$ with $r \ge 1$, $k \ge 2r$, and $k - r < d$ whose orthogonal projector $Q$ on $\Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$ satisfies $Q^{T_A} > 0$, the Hodge star isometries $\Lambda^r(\C^d) \cong \Lambda^{d-r}(\C^d)^*$ and $\Lambda^{k-r}(\C^d) \cong \Lambda^{d-k+r}(\C^d)^*$ induce a local-unitary equivalence (up to overall conjugation) between $V_{(2^r, 1^{k-2r})}(\C^d) \subset \Lambda^r \otimes \Lambda^{k-r}$ and $V_{(2^{d-k+r}, 1^{k-2r})}(\C^d) \subset \Lambda^{d-k+r} \otimes \Lambda^{d-r}$, hence
 \begin{align*}
 K\bigl(V_{(2^r, 1^{k-2r})}(\C^d)\bigr) &= K\bigl(V_{(2^{d-k+r}, 1^{k-2r})}(\C^d)\bigr), \\
 R_{\PPT}\bigl(\mathcal{D}(V_{(2^r, 1^{k-2r})}(\C^d))\bigr) &= R_{\PPT}\bigl(\mathcal{D}(V_{(2^{d-k+r}, 1^{k-2r})}(\C^d))\bigr).
@@ -313,7 +313,7 @@ Let $d \ge k \ge 3$, and let $Q_1 = I - P_{\Lambda^k}$ be the projector onto $V_
   R_{\PPT}\bigl(\mathcal{D}(V_{(2,1^{k-2})}(\C^k))\bigr)
   = \sqrt{\frac{k - 1}{(k^2 - 1)(k^3 + k^2 - 2k)}}.
   \end{equation}
-  \item \textbf{Orthogonal-Contraction Closure in $\ker(F)$ for All $d \ge k$:} For any unit vector $|u\rangle = \sum_{a=1}^d \sigma_a |e_a\rangle \otimes |\phi_a\rangle$ (Schmidt decomposition) satisfying $\iota_{e_a}\phi_a = 0$ for all $a$, we have $\Tr(P_{\Lambda^k} A_u^2) \ge \frac{1}{k^2}$ and hence $\Tr(M_u^2)/\Tr(M_u)^2 \le \frac{k+1}{k-1}$.
+  \item \textbf{Orthogonal-Contraction Closure in $\ker(F)$ for All $d \ge k$:} For any unit vector $|u\rangle = \sum_{a=1}^d \sigma_a |e_a\rangle \otimes |\phi_a\rangle$ (Schmidt decomposition) satisfying $\iota_{e_a^*}\phi_a = 0$ for all $a$ (where $e_a^*$ denotes entrywise complex conjugation in the computational basis defining $T_A$, so $F|u\rangle = \sum_a \sigma_a \iota_{e_a^*}\phi_a = 0$; equivalently $\iota_{e_a}\phi_a = 0$ after choosing a real Schmidt basis via local unitary gauge $W^* \otimes \Lambda^{k-1}(W)$), we have $\Tr(P_{\Lambda^k} A_u^2) \ge \frac{1}{k^2}$ and hence $\Tr(M_u^2)/\Tr(M_u)^2 \le \frac{k+1}{k-1}$.
 \end{enumerate}
 \end{theorem}
 
@@ -337,7 +337,7 @@ and dividing by $t^2 = (1-x)^2$ gives
 \]
 (formalized in Lean~4 as \texttt{t07}--\texttt{t08}). Substituting $K = \frac{k+1}{k-1}$ and $D = k^2-1$ into \eqref{eq:R-from-K} yields \eqref{eq:hook-exact-dk} (\texttt{t11}).
 
-For (iv), write $p_a := \sigma_a^2$ sorted as $p_1 \ge \cdots \ge p_d \ge 0$ ($\sum p_a = 1$) and $c_{ab} := \|\iota_{e_a}\phi_b\|^2 \in [0,1]$. By exterior contraction $\|e_a \wedge \phi_b\|^2 = 1 - c_{ab}$ and the fermionic number identity $\sum_{a=1}^d c_{ab} = k - 1$, we have $\Tr(P_{\Lambda^k} A_u^2) = \frac{1}{k}\bigl(1 - \sum_{a,b} p_a p_b c_{ab}\bigr)$. Under $c_{bb} = 0$, maximizing $\sum_{a \neq b} p_a c_{ab}$ for each $b$ places weight $1$ on the $k-1$ largest $p_a$ ($a \neq b$), giving
+For (iv), write $p_a := \sigma_a^2$ sorted as $p_1 \ge \cdots \ge p_d \ge 0$ ($\sum p_a = 1$) and $c_{ab} := \|\iota_{e_a^*}\phi_b\|^2 \in [0,1]$, where $\rho_A^T = \sum_{a=1}^d p_a |e_a^*\rangle\langle e_a^*|$ by Theorem~\ref{thm:quartic-reduction}(i). By exterior contraction $\|e_a^* \wedge \phi_b\|^2 = 1 - c_{ab}$ and the fermionic number identity $\sum_{a=1}^d c_{ab} = k - 1$ (since $\{e_a^*\}$ is orthonormal), we have $\Tr(P_{\Lambda^k} A_u^2) = \frac{1}{k}\bigl(1 - \sum_{a,b} p_a p_b c_{ab}\bigr)$ and $F|u\rangle = \sum_a \sigma_a \iota_{e_a^*}\phi_a = 0$. Under $c_{bb} = 0$, maximizing $\sum_{a \neq b} p_a c_{ab}$ for each $b$ places weight $1$ on the $k-1$ largest $p_a$ ($a \neq b$), giving
 \begin{align*}
 \sum_{a,b} p_a p_b c_{ab}
 &\le \sum_{b=1}^k p_b(S_k - p_b) + (1 - S_k)S_{k-1} \\
@@ -391,7 +391,7 @@ Part~(i) follows from $\dim \Sym^2(\Lambda^2(\C^d)) = \frac{n(n+1)}{2} = \binom{
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
   \item $j=0$ (multiplicity $\frac{d^2(d+1)(d-3)}{4}$): $\frac{1}{6}$, so $Q_2^{T_A}$ has eigenvalue $\frac{1}{2} - \frac{1}{6} = \frac{1}{3}$;
   \item $j=1$ (adjoint $\slg_d(\C)$, multiplicity $d^2-1$): $\frac{1}{6}(1 - (d-2)) = -\frac{d-3}{6}$, so $Q_2^{T_A}$ has eigenvalue $\frac{1}{2} + \frac{d-3}{6} = \frac{d}{6}$;
-  \item $j=2$ (singlet, multiplicity $1$): $\frac{1}{6}\bigl(1 - 2(d-1) + (d-1)(d-2)\bigr) = \frac{(d-2)(d-3)}{6}$, so $Q_2^{T_A}$ has eigenvalue $\frac{1 + n}{2} - \frac{(d-2)(d-3)}{6} = \frac{d(d+1)}{6}$.
+  \item $j=2$ (singlet $|\Omega_n\rangle$, multiplicity $1$): on the singlet, $\frac{1}{4}(F^\dagger)^2 F^2$ has eigenvalue $\frac{d(d-1)}{2}$, so $P_{\Lambda^4}^{T_A}$ has eigenvalue $\frac{1}{6}\bigl(1 - 2(d-1) + \frac{d(d-1)}{2}\bigr) = \frac{(d-2)(d-3)}{12} = \binom{d}{4}/\binom{d}{2}$, and hence $Q_2^{T_A}$ has eigenvalue $\frac{1 + n}{2} - \frac{(d-2)(d-3)}{12} = \frac{d(d+1)}{6}$ (Lean~4 \texttt{t37}).
 \end{itemize}
 Multiplicity and trace consistency are formalized in Lean~4 (\texttt{t16}--\texttt{t17}) and checked directly on full rational matrices in Check~\texttt{C06}. For (iii), $((U \otimes U)S)_{(i,j),(k,l)} = U_{i,l} U_{j,k} = U_{k,j} U_{i,l} = (A_u)_{(i,j),(k,l)}$ for real symmetric $U$. Since $Q_2 S = Q_2$, we obtain $Q_2 A_u Q_2 = Q_2(U \otimes U)Q_2$. Expanding $Q_2 = P_{\Sym} - P_{\Lambda^4}$ and using $P_{\Sym}(U \otimes U) = (U \otimes U)P_{\Sym}$ and $P_{\Lambda^4} P_{\Sym} = P_{\Lambda^4}$ yields \eqref{eq:tU}--\eqref{eq:sU} immediately.
 \end{proof}
@@ -411,8 +411,8 @@ Inside $V_{(2,2)}(\C^d)$ ($d \ge 4$):
   K_4(b) = \frac{101 b^4 + 38 b^2 + 5}{5(17 b^2 + 6 b + 1)^2}, \qquad
   \frac{d K_4}{db} = \frac{12(b-1)(101 b^3 + 27 b^2 + 27 b + 5)}{5(17 b^2 + 6 b + 1)^3}.
   \end{equation}
-  The cubic $101b^3 + 27b^2 + 27b + 5 = 0$ is strictly increasing on $\R$ and has a unique real root $b^* \in (-\frac{1954561}{10^7}, -\frac{1954560}{10^7})$, yielding the certified 4D Riemann maximum $K_4^* \in (\frac{5807605}{10^6}, \frac{5807606}{10^6})$ (with $K_4(-\frac{1}{5}) = \frac{29}{5} = 5.8$).
-  \item \textbf{Asymptotic $\SO(5)$ Ceiling ($\frac{25}{4}$):} Extending $U_4(b)$ to $U_{\SO(5)}(b, c, e) = |v_{\sd}\rangle\langle v_{\sd}| + b(I_6 - |v_{\sd}\rangle\langle v_{\sd}|) + c I_{\C^4\wedge \C^{d-4}} + e I_{\Lambda^2(\C^{d-4})}$ in $d = m + 4$ dimensions and rescaling $C = 4mc$, $E = \binom{m}{2}e$, the $d \to \infty$ trace functional $t_{\SO(5)}^\infty(b,C,E)$ has strictly positive-definite Hessian $\bigl(\begin{smallmatrix} 3/4 & 2/3 \\ 2/3 & 2/3 \end{smallmatrix}\bigr)$ ($\det = \frac{1}{18} > 0$), uniquely minimized at $C^* = -2(1+5b)$, $E^* = 1+5b$, giving $t_{\SO(5),\min}^\infty(b) = \frac{5b^2+1}{3}$ and
+  The cubic $101b^3 + 27b^2 + 27b + 5 = 0$ is strictly increasing on $\R$ and has a unique real root $b^* \in (-\frac{1954561}{10^7}, -\frac{1954560}{10^7})$, yielding the certified 4D $\SO(5)$-ansatz maximum $K_4^* \in (\frac{5807605}{10^6}, \frac{5807606}{10^6})$ (with $K_4(-\frac{1}{5}) = \frac{29}{5} = 5.8$).
+  \item \textbf{Asymptotic Self-Dual $\SO(5)$ Scaling Limit ($\frac{25}{4}$):} Extending $U_4(b)$ to $U_{\SO(5)}(b, c, e) = |v_{\sd}\rangle\langle v_{\sd}| + b(I_6 - |v_{\sd}\rangle\langle v_{\sd}|) + c I_{\C^4\wedge \C^{d-4}} + e I_{\Lambda^2(\C^{d-4})}$ in $d = m + 4$ dimensions and taking the 4D self-dual scaling limit $d \to \infty$ at fixed $b$ with $C = 4mc = O(1)$, $E = \binom{m}{2}e = O(1)$, the limiting trace functional $t_{\SO(5)}^\infty(b,C,E)$ has strictly positive-definite Hessian $\bigl(\begin{smallmatrix} 3/4 & 2/3 \\ 2/3 & 2/3 \end{smallmatrix}\bigr)$ ($\det = \frac{1}{18} > 0$), uniquely minimized at $C^* = -2(1+5b)$, $E^* = 1+5b$, giving $t_{\SO(5),\min}^\infty(b) = \frac{5b^2+1}{3}$ and
   \begin{equation}
   \label{eq:K-SO5-inf}
   K_{\SO(5)}^\infty(b) = \frac{5(101 b^4 + 38 b^2 + 5)}{4(5 b^2 + 1)^2}
@@ -484,14 +484,14 @@ Let $d \ge 4$ and $m = d - 2 \ge 2$.
   9 - \frac{18}{d - 2} \;<\; K_{\mathrm{exact}}(d) \;\le\; K\bigl(V_{(2,2)}(\C^d)\bigr) \;\le\; 9.
   \end{equation}
   Consequently, $\lim_{d\to\infty} K(V_{(2,2)}(\C^d)) = 9$ and $\lim_{d\to\infty} D \cdot R_{\PPT}(\mathcal{D}(V_{(2,2)}(\C^d))) = \frac{1}{3}$.
-  \item \textbf{First-Order Phase Transition at $d_c = 6$ and Five-Phase Rational Ladder:} Between the 4D self-dual $\SO(5)$ family and the decomposable $\Ugrp(2)\times\Ugrp(d-2)$ family, a sharp first-order crossover occurs at $d_c = 6$:
+  \item \textbf{First-Order Branch Switch at $d_c = 6$ and Five-Phase Rational Ladder:} Between the local 4D self-dual-dominated $\SO(5)$ branch ($|b| < 1$, denoted $K_{\SO(5)}^{\sd}(d)$) and the decomposable $\Ugrp(2)\times\Ugrp(d-2)$ family, a sharp first-order crossover occurs at $d_c = 6$ (note that specifically at $d = 6$, $\dim\Lambda^2(\C^2) = 1$, so the degenerate slice $b = 1$ of $U_{\SO(5)}(b,c,e)$ coincides up to scaling and relabeling $\{0,1\}\leftrightarrow\{4,5\}$ with $U_{\Ugrp(2)\times\Ugrp(4)}(c/e, 1/e)$):
   \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-    \item $d = 4$: $K_{\SO(5)}(4) = 5.807605\ldots > 5.126366\ldots = K_{\Ugrp(2)\times\Ugrp(2)}(4)$ ($K_{\mathrm{exact}}(4) = \frac{41}{8} = 5.125$);
-    \item $d = 5$: $K_{\SO(5)}(5) = 5.818627\ldots > 5.699732\ldots = K_{\Ugrp(2)\times\Ugrp(3)}(5)$ ($K_{\mathrm{exact}}(5) = \frac{287}{54} \approx 5.3148$);
-    \item $d = 6$: $K_{\Ugrp(2)\times\Ugrp(4)}(6) = 6.206204\ldots > K_{\mathrm{exact}}(6) = \frac{1873}{320} = 5.853125 > 5.833969\ldots = K_{\SO(5)}(6)$;
-    \item $d \ge 7$: $K_{\mathrm{exact}}(d) \ge K_{\mathrm{exact}}(7) = \frac{1573}{250} = 6.292 > \frac{25}{4} = 6.25 = K_{\SO(5)}(\infty)$, so $\Ugrp(2)\times\Ugrp(d-2)$ strictly dominates the entire $\SO(5)$ asymptotic ceiling for every $d \ge 7$.
+    \item $d = 4$: certified $K_{\SO(5)}^{\sd}(4) = K_4^* = 5.807605\ldots > K_{\mathrm{exact}}(4) = \frac{41}{8} = 5.125$ (numerical $\Ugrp(2)\times\Ugrp(2)$ branch maximum $\approx 5.126366$);
+    \item $d = 5$: numerical self-dual branch maximum $K_{\SO(5)}^{\sd}(5) \approx 5.818627$ (rational witness $> 5.8186$) exceeds the numerical $\Ugrp(2)\times\Ugrp(3)$ branch maximum $\approx 5.699732$ ($K_{\mathrm{exact}}(5) = \frac{287}{54} \approx 5.3148$);
+    \item $d = 6$: $K_{\Ugrp(2)\times\Ugrp(4)}(6) \approx 6.206204$ and the explicit rational eigenvector $K_{\mathrm{exact}}(6) = \frac{1873}{320} = 5.853125$ both overtake the local self-dual branch maximum $K_{\SO(5)}^{\sd}(6) \approx 5.833969$;
+    \item $d \ge 7$ (unconditional algebraic dominance): $K_{\mathrm{exact}}(d) \ge K_{\mathrm{exact}}(7) = \frac{1573}{250} = 6.292 > \frac{25}{4} = 6.25 = K_{\SO(5)}^{\sd}(\infty)$ for \emph{every} $d \ge 7$, so the explicit eigenvector $U_{\mathrm{exact}}(d)$ strictly exceeds the entire $\SO(5)$ self-dual scaling ceiling for all $d \ge 7$.
   \end{itemize}
-  Together with Theorem~\ref{thm:SO5-Sp}, the five symmetry-distinguished phases satisfy the strict rational ladder
+  Together with Theorem~\ref{thm:SO5-Sp}, the five symmetry-distinguished asymptotic phases satisfy the strict rational ladder
   \[
   1 \;<\; 4 \;<\; \frac{11}{2} \;<\; \frac{25}{4} \;<\; 9.
   \]
@@ -520,7 +520,7 @@ For (ii), substituting the same $(c,e)$ into \eqref{eq:sU} via the diagonal eige
 \end{align*}
 (\texttt{t29}--\texttt{t30}), proving $9 - K_{\mathrm{exact}}(m) < \frac{18}{m} = \frac{18}{d-2}$, which is \eqref{eq:riemann-sandwich}. Combined with Theorem~\ref{thm:quartic-reduction}(ii), $D\cdot R_{\PPT} = (K - 1/D)^{-1/2} \to \frac{1}{3}$ as $d \to \infty$.
 
-For (iii), the rational comparisons at $d = 4, 5, 6, 7$ and the ladder $4 < 16 < 22 < 25 < 36$ are certified exactly in Checks~\texttt{C13}, \texttt{C15} and Lean~4 theorems \texttt{t31}--\texttt{t35}.
+For (iii), the unconditional all-$d \ge 7$ bound follows directly from \eqref{eq:K-exact-closed}--\eqref{eq:riemann-sandwich}: at $d=7$, $K_{\mathrm{exact}}(7) = \frac{1573}{250} = 6.292 > \frac{25}{4}$; at $d=8$, $K_{\mathrm{exact}}(8) = \frac{50147}{7560} \approx 6.6332 > \frac{1573}{250}$; and for all $d \ge 9$, \eqref{eq:riemann-sandwich} gives $K_{\mathrm{exact}}(d) > 9 - \frac{18}{d-2} \ge \frac{45}{7} \approx 6.4286 > \frac{1573}{250} > \frac{25}{4}$ (Lean~4 \texttt{t38}). At $d = 6$, the slice $b = 1$ identity $U_{\SO(5)}(1, c, e) = e\, U_{\Ugrp(2)\times\Ugrp(4)}(c/e, 1/e)$ (up to relabeling $\{0,1\}\leftrightarrow\{4,5\}$) and the rational witness evaluations at $d=4,5,6$ are cross-checked against exact Bianchi matrices in Check~\texttt{C13}, while the local finite-$d$ branch maxima at $d=4,5,6$ are obtained by unconstrained numerical optimization of the exact rational $K$-functions (Layer~3), and the asymptotic ladder $4 < 16 < 22 < 25 < 36$ is certified in Check~\texttt{C15} and Lean~4 \texttt{t31}--\texttt{t35}.
 \end{proof}
 
 \begin{figure}[t]
@@ -542,9 +542,9 @@ For (iii), the rational comparisons at $d = 4, 5, 6, 7$ and the ladder $4 < 16 <
 
 Table~\ref{tab:benchmarks} summarizes the exact dimensions, quartic invariants, and certified inscribed PPT ball radii across the hook and Riemann curvature families. Every claim in this paper has been audited across five independent verification layers (hosted in the companion MIT repository):
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Layer 1 (AST-Pure Exact-$\Q/\Z$ Verifier):} \texttt{verify\_schur\_weyl\_mixed\_ppt.py} executes 16 self-contained checks (\texttt{C01}--\texttt{C16}) with $0$ floating-point literals, $0$ complex literals, and $0$ \texttt{ast.Div} nodes, checking full-matrix $S_3$ Bloch-ball minimal polynomials, $A_u^2 = \rho_A^T \otimes \rho_B$, hook PT spectra, Bianchi projectors $Q_2 = \frac{I+S}{2} - P_{\Lambda^4}$, Hodge isomorphisms, the $d=4$ cubic bracket, the $\SO(5)$ Hessian and ceiling $\frac{25}{4}$, the full-matrix eigenvector equation $Q_2^{T_A}|u_{\mathrm{exact}}\rangle = \frac{1}{3}|u_{\mathrm{exact}}\rangle$, $K_{\mathrm{exact}}(d)$ dominance for $d=4..100$, the $d_c = 6$ phase transition, $\Sp(m)$ traces, and the rank-2 witness $\frac{11}{2}$.
-  \item \textbf{Layer 2 (Zero-Import Constructive Lean~4.36.0):} \texttt{lean/SchurWeylMixedPPT.lean} proves 36 constructive theorems (\texttt{t01}--\texttt{t36}) compiling under \texttt{-DwarningAsError=true} with $0$ imports, $0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}, and $0$ compiler-trust axioms.
-  \item \textbf{Layer 3 (Adversarial \texttt{pytest} Suite):} \texttt{tests/test\_adversarial.py} runs independent numerical eigenvalue, randomized Bloch-ball, 200-trial complex hook stress tests, 150-trial random 4D Riemann PPT ball membership tests, and nonlinear phase-transition checks.
+  \item \textbf{Layer 1 (AST-Pure Exact-$\Q/\Z$ Verifier):} \texttt{verify\_schur\_weyl\_mixed\_ppt.py} executes 16 self-contained checks (\texttt{C01}--\texttt{C16}) with $0$ floating-point literals, $0$ complex literals, and $0$ \texttt{ast.Div} nodes, checking full-matrix $S_3$ Bloch-ball minimal polynomials, $A_u^2 = \rho_A^T \otimes \rho_B$, hook PT spectra, Bianchi projectors $Q_2 = \frac{I+S}{2} - P_{\Lambda^4}$, Hodge isomorphisms, the $d=4$ cubic bracket, the $\SO(5)$ Hessian and ceiling $\frac{25}{4}$, the full-matrix eigenvector equation $Q_2^{T_A}|u_{\mathrm{exact}}\rangle = \frac{1}{3}|u_{\mathrm{exact}}\rangle$, $K_{\mathrm{exact}}(d)$ dominance for $d=4..100$, exact Bianchi cross-checks of the $d=5,6$ $\SO(5)$ formulas and the $b=1$ slice degeneracy at $d=6$, $\Sp(m)$ traces, the rank-2 witness $\frac{11}{2}$, and every 6-decimal $D\cdot R_{\PPT}$ entry of Table~\ref{tab:benchmarks}.
+  \item \textbf{Layer 2 (Zero-Import Constructive Lean~4.36.0):} \texttt{lean/SchurWeylMixedPPT.lean} proves 38 constructive scalar and polynomial integer identities and arithmetic inequalities (\texttt{t01}--\texttt{t38}) underlying the analytical proofs, compiling under \texttt{-DwarningAsError=true} with $0$ imports, $0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}, and $0$ compiler-trust axioms.
+  \item \textbf{Layer 3 (Adversarial \texttt{pytest} Suite):} \texttt{tests/test\_adversarial.py} runs 20 independent numerical eigenvalue, randomized Bloch-ball, complex-conjugation Theorem~\ref{thm:hook}(iv) checks, 200-trial complex hook stress tests, 150-trial random 4D Riemann PPT ball membership tests, and nonlinear phase-transition checks.
   \item \textbf{Layer 4 (Publication Figures):} \texttt{scripts/generate\_figures.py} produces Figures~\ref{fig:fig1}--\ref{fig:fig3} at 300~DPI with STIX typography.
   \item \textbf{Layer 5 (Clean \LaTeX{} Compilation):} Four-pass \texttt{pdflatex + bibtex} produces zero warnings and zero overfull boxes.
 \end{enumerate}
@@ -562,15 +562,15 @@ Irrep $V_\lambda(\C^d)$ & $d$ & $D$ & $K_{\mathrm{exact}}$ (lb) & Best $K$ (or e
 $V_{(2,1)}^{\mathrm{anti}}(\C^3) \cong \slg_3$ & $3$ & $8$ & $2$ & $2$ (exact) & $2$ & $2\sqrt{2/15} \approx 0.730297$ \\
 $V_{(2,1,1)}(\C^4) \cong \slg_4$ & $4$ & $15$ & $5/3$ & $5/3$ (exact) & $5/3$ & $\sqrt{5/8} \approx 0.790569$ \\
 $V_{(2,1,1,1)}(\C^5) \cong \slg_5$ & $5$ & $24$ & $3/2$ & $3/2$ (exact) & $3/2$ & $2\sqrt{6/35} \approx 0.828079$ \\
-$V_{(2,1^4)}(\C^6) \cong \slg_6$ & $6$ & $35$ & $7/5$ & $7/5$ (exact) & $7/5$ & $5/\sqrt{34} \approx 0.857493$ \\
+$V_{(2,1^4)}(\C^6) \cong \slg_6$ & $6$ & $35$ & $7/5$ & $7/5$ (exact) & $7/5$ & $\sqrt{35/48} \approx 0.853913$ \\
 \midrule
-$V_{(2,2)}(\C^3) \cong \Sym^2(\C^3)^*$ & $3$ & $6$ & --- & $3.053622$ (cubic) & $4$ & $0.588547$ (exact) \\
-$V_{(2,2)}(\C^4) \cong \Sym_0^2(\C^6)$ & $4$ & $20$ & $41/8 = 5.125$ & $5.807605$ ($\SO(5)$) & $9$ & $[0.334263,\, 0.416759]$ \\
-$V_{(2,2)}(\C^5)$ (genuine) & $5$ & $50$ & $287/54 \approx 5.3148$ & $5.818627$ ($\SO(5)$) & $9$ & $[0.333705,\, 0.415276]$ \\
-$V_{(2,2)}(\C^6)$ ($d_c = 6$) & $6$ & $105$ & $1873/320 = 5.8531$ & $6.206204$ ($\Ugrp(2)\!\times\!\Ugrp(4)$) & $9$ & $[0.333510,\, 0.401718]$ \\
-$V_{(2,2)}(\C^7)$ & $7$ & $196$ & $1573/250 = 6.2920$ & $6.580673$ ($\Ugrp(2)\!\times\!\Ugrp(5)$) & $9$ & $[0.333428,\, 0.389977]$ \\
-$V_{(2,2)}(\C^{10})$ & $10$ & $825$ & $25507/3584 \approx 7.1169$ & $7.275726$ ($\Ugrp(2)\!\times\!\Ugrp(8)$) & $9$ & $[0.333356,\, 0.370762]$ \\
-$V_{(2,2)}(\C^{50})$ & $50$ & $520625$ & $8.636081$ & $8.643161$ ($\Ugrp(2)\!\times\!\Ugrp(48)$) & $9$ & $[0.333333,\, 0.340144]$ \\
+$V_{(2,2)}(\C^3) \cong \Sym^2(\C^3)^*$ & $3$ & $6$ & --- & $3.053622$ (cubic) & $4$ & $0.588545$ (exact) \\
+$V_{(2,2)}(\C^4) \cong \Sym_0^2(\C^6)$ & $4$ & $20$ & $41/8 = 5.125$ & $5.807605$ ($\SO(5)$) & $9$ & $[0.334263,\, 0.416753]$ \\
+$V_{(2,2)}(\C^5)$ (genuine) & $5$ & $50$ & $287/54 \approx 5.3148$ & $5.818627$ ($\SO(5)$) & $9$ & $[0.333704,\, 0.415277]$ \\
+$V_{(2,2)}(\C^6)$ ($d_c = 6$) & $6$ & $105$ & $1873/320 = 5.8531$ & $6.206204$ ($\Ugrp(2)\!\times\!\Ugrp(4)$) & $9$ & $[0.333510,\, 0.401717]$ \\
+$V_{(2,2)}(\C^7)$ & $7$ & $196$ & $1573/250 = 6.2920$ & $6.580673$ ($\Ugrp(2)\!\times\!\Ugrp(5)$) & $9$ & $[0.333428,\, 0.389972]$ \\
+$V_{(2,2)}(\C^{10})$ & $10$ & $825$ & $25507/3584 \approx 7.1169$ & $7.275726$ ($\Ugrp(2)\!\times\!\Ugrp(8)$) & $9$ & $[0.333356,\, 0.370764]$ \\
+$V_{(2,2)}(\C^{50})$ & $50$ & $520625$ & $8.636081$ & $8.643161$ ($\Ugrp(2)\!\times\!\Ugrp(48)$) & $9$ & $[0.333333,\, 0.340145]$ \\
 $V_{(2,2)}(\C^\infty)$ & $\infty$ & $\infty$ & $9$ & $9$ (exact limit) & $9$ & $1/3$ (exact limit) \\
 \bottomrule
 \end{tabular}

@@ -5,7 +5,7 @@ Companion 5-layer verification repository for **Discovery Cycle #36**:
 
 ## Verification Layers
 1. **Layer 1 (`verify_schur_weyl_mixed_ppt.py`):** 16/16 AST-pure exact-$\mathbb{Q}/\mathbb{Z}$ checks (`0 float`, `0 complex`, `0 ast.Div`) emitting `MANIFEST.json`.
-2. **Layer 2 (`lean/SchurWeylMixedPPT.lean`):** 36 standalone zero-import constructive Lean 4.36.0 theorems (`-DwarningAsError=true`, `0 sorryAx`, `0 Classical.choice`).
+2. **Layer 2 (`lean/SchurWeylMixedPPT.lean`):** 38 standalone zero-import constructive Lean 4.36.0 theorems (`-DwarningAsError=true`, `0 sorryAx`, `0 Classical.choice`).
 3. **Layer 3 (`tests/test_adversarial.py`):** Independent adversarial `pytest` suite (randomized Bloch-ball, complex hook stress tests, 4D Riemann PPT ball membership, and phase-transition checks).
 4. **Layer 4 (`scripts/generate_figures.py`):** 3× 300-DPI STIX publication figures in `paper/figures/`.
 5. **Layer 5 (`paper/main.tex` + `paper/references.bib`):** 4-pass `pdflatex + bibtex` manuscript (`OVERFULL=0 WARNS=0`).

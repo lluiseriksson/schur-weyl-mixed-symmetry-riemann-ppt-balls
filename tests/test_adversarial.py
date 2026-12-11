@@ -201,6 +201,64 @@ def test_phase_transition_dc6_and_five_phase_ladder():
     assert 1 < 4 < 5.5 < 6.25 < 9
 
 
+def test_hook_theorem41_iv_complex_conjugation_exact():
+    """Verify Theorem 4.1(iv): iota_{e_a*} phi_a = 0 is the exact complex condition (and why * matters)."""
+    # 1. Counterexample without conjugation at d=k=3: e1 = (|0>+i|1>)/sqrt(2), e2 = e1*, phi = e2 ^ e3
+    d, k = 3, 3
+    # Build Q1 = I - P_{Lambda^3} on C^3 x Lambda^2(C^3) (dim 3 x 3 = 9)
+    B2 = [(0, 1), (0, 2), (1, 2)]
+    idx2 = {t: i for i, t in enumerate(B2)}
+    # Slater vector |0 ^ 1 ^ 2> = (|0>|12> - |1>|02> + |2>|01>)/sqrt(3)
+    sl = np.zeros(9, dtype=complex)
+    sl[0 * 3 + idx2[(1, 2)]] = 1.0 / np.sqrt(3)
+    sl[1 * 3 + idx2[(0, 2)]] = -1.0 / np.sqrt(3)
+    sl[2 * 3 + idx2[(0, 1)]] = 1.0 / np.sqrt(3)
+    P3 = np.outer(sl, sl.conj())
+    Q1 = np.eye(9) - P3
+    Q1_TA = pt_A(Q1, 3, 3)
+
+    e1 = np.array([1.0, 1j, 0.0]) / np.sqrt(2)
+    e2 = e1.conj()
+    e3 = np.array([0.0, 0.0, 1.0])
+    # 2-form phi = e2 ^ e3 in B2 basis:
+    phi = np.array([e2[0]*e3[1]-e2[1]*e3[0], e2[0]*e3[2]-e2[2]*e3[0], e2[1]*e3[2]-e2[2]*e3[1]], dtype=complex)
+    u_bad = np.kron(e1, phi)
+    Au_bad = pt_A(np.outer(u_bad, u_bad.conj()), 3, 3)
+    # Without conjugation, iota_{e1}(phi) = 0, yet t = 1 != 2/3 and Tr(P3 Au^2) = 0 < 1/9:
+    t_bad = np.real(np.vdot(u_bad, Q1_TA @ u_bad))
+    tr_bad = np.real(np.trace(P3 @ (Au_bad @ Au_bad)))
+    assert abs(t_bad - 1.0) < 1e-12
+    assert abs(tr_bad) < 1e-12
+
+    # 2. Now test 40 random COMPLEX Schmidt vectors satisfying the TRUE condition iota_{e_a*} phi_a = 0!
+    rng = np.random.default_rng(2026)
+    for _ in range(40):
+        # Random unitary U_A for complex basis e_a = U_A[:, a]; then e_a* = U_A[:, a].conj()
+        Z = rng.standard_normal((3, 3)) + 1j * rng.standard_normal((3, 3))
+        U_A, _ = np.linalg.qr(Z)
+        # For each a, pick phi_a orthogonal to e_a* (i.e., in Lambda^2((e_a*)^perp), dim 1!)
+        # For d=3, Lambda^2((e_a*)^perp) is spanned by the wedge of the other two columns of U_A.conj()!
+        weights = rng.uniform(0.1, 1.0, size=3)
+        weights /= np.linalg.norm(weights)
+        u_good = np.zeros(9, dtype=complex)
+        for a in range(3):
+            others = [j for j in range(3) if j != a]
+            v1, v2 = U_A[:, others[0]].conj(), U_A[:, others[1]].conj()
+            phi_a = np.array([v1[0]*v2[1]-v1[1]*v2[0], v1[0]*v2[2]-v1[2]*v2[0], v1[1]*v2[2]-v1[2]*v2[1]], dtype=complex)
+            phi_a /= np.linalg.norm(phi_a)
+            # Random phase
+            phi_a *= np.exp(1j * rng.uniform(0, 2 * np.pi))
+            u_good += weights[a] * np.kron(U_A[:, a], phi_a)
+        Au = pt_A(np.outer(u_good, u_good.conj()), 3, 3)
+        t = np.real(np.vdot(u_good, Q1_TA @ u_good))
+        trP = np.real(np.trace(P3 @ (Au @ Au)))
+        M = Q1 @ Au @ Q1
+        s = np.real(np.trace(M @ M))
+        assert abs(t - 2.0 / 3.0) < 1e-10
+        assert trP >= 1.0 / 9.0 - 1e-10
+        assert s / (t * t) <= 2.0 + 1e-10
+
+
 def test_layer1_manifest_and_lean_integrity():
     mpath = ROOT / "MANIFEST.json"
     assert mpath.exists()
@@ -214,4 +272,4 @@ def test_layer1_manifest_and_lean_integrity():
     code_only = re.sub(r"--.*", "", code_only)
     assert "sorry" not in code_only
     assert "axiom " not in code_only
-    assert txt.count("#print axioms SchurWeylMixedPPT.") == 36
+    assert txt.count("#print axioms SchurWeylMixedPPT.") == 38
